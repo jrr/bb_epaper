@@ -1,0 +1,11 @@
+name: Build
+on: [push, pull_request]
+jobs:
+  linux-build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: sudo apt update && sudo apt install -y libgpiod-dev libfreetype6-dev
+    - run: make -C rpi
+    - run: make -C imageconvert
+    - run: make -C fontconvert
